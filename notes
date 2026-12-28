@@ -1,0 +1,5 @@
+library defines property encoding/decoding pass through shared globally-visible buffer Handler_Transmit_Buffer[], which could easily lead to race conditions
+at different steps of executions within a single function, library uses "len" to represent anything from error code to npdu length of a single property
+
+
+bvlc_encode_distribute_broadcast_to_network() 

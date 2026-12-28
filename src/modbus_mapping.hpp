@@ -1,3 +1,6 @@
+#ifndef MODBUS_MAPPINGS_HPP
+#define MODBUS_MAPPINGS_HPP
+
 #include <cstring> // memset
 #include <stdint.h>
 #include <stdio.h>
@@ -10,11 +13,6 @@
 #include <fcntl.h>
 #include <unistd.h>
 
-#ifndef MODBUS_MAPPINGS_H
-#define MODBUS_MAPPINGS_H
-
-#define PROGRAM_CONFIG_FILE "program_connection_config.csv"
-
 #define MODBUS_TCP_ADU_LEN size_t(260)
 #define TCP_ADU_LEN size_t(260)
 #define MODBUS_MBAP_HEADERS_LEN size_t(7)
@@ -26,33 +24,6 @@
 #pragma GCC diagnostic ignored "-Wunused-parameter"
 #pragma GCC diagnostic ignored "-Wunused-variable"
 
-// #define ANSI_R "\x1b[31m"
-// #define ANSI_G "\x1b[32m"
-// #define ANSI_B "\x1b[34m"
-// #define ANSI_C "\x1b[36m"
-// #define ANSI_M "\x1b[35m"
-// #define ANSI_Y "\x1b[33m"
-// #define ANSI_U "\x1b[0m"
-
-class ANSI{
-public:
-	static char R[6];
-	static char G[6];
-	static char B[6];
-	static char C[6];
-	static char M[6];
-	static char Y[6];
-	static char U[5];
-	// redefine colours to be blank
-	static void clean();
-};
-
-#define ANSI_R(str) ANSI::R, str, ANSI::U
-#define ANSI_G(str) ANSI::G, str, ANSI::U
-#define ANSI_B(str) ANSI::B, str, ANSI::U
-#define ANSI_C(str) ANSI::C, str, ANSI::U
-#define ANSI_M(str) ANSI::M, str, ANSI::U
-#define ANSI_Y(str) ANSI::Y, str, ANSI::U
 
 enum FunctionCodes : uint8_t {
 	read_coils=0x01,
@@ -83,42 +54,24 @@ void memzero_modbus_data(TcpAdu* target);
 // struct MbapHeader{
 // };
 
-class Config{
-private:
-		// static Config* instance;
-public:
-	// if it gets stored as 0x0100, byteswap is needed, modbus is hilo
-	static bool requireSwap;
-	static uint16_t byteswap16(uint16_t val);
-	static std::string bacnet_controller_addr;
-	static uint16_t bacnet_controller_port;
-	static int conf_read();
-	static int conf_write_default();
-};
-
-
 // 1 byte code + map the data
-namespace pdu_maps{
-	// struct p_func{ byte function_code;};
-	namespace data_access{
-		// read_discrete_inputs
-		struct ReadDiscreteInputsReq{
-			// uint8_t function_code=0x02;
-			uint16_t starting_addr;
-			uint16_t quantity; //up to 0x07D0 (2000)
-		};
-		struct ReadDiscreteInputsResp{
-			// uint8_t function_code=0x02;
-			uint8_t byte_count;
-			uint8_t quantity_of_coils[MODBUS_DATA_LEN-1]; //up to 0x07D0 (2000)
-		};
-	}
-	namespace diagnostics{
-		
-	}
+namespace modbus_pdu_maps{
+    // struct p_func{ byte function_code;};
+
+    // read_discrete_inputs
+    struct ReadDiscreteInputsReq{
+        // uint8_t function_code=0x02;
+        uint16_t starting_addr;
+        uint16_t quantity; //up to 0x07D0 (2000)
+    };
+    struct ReadDiscreteInputsResp{
+        // uint8_t function_code=0x02;
+        uint8_t byte_count;
+        uint8_t quantity_of_coils[MODBUS_DATA_LEN-1]; //up to 0x07D0 (2000)
+    };
 };
 
 // int main(){
 	// printf("%d",FunctionCodes::read_coils);
 // }
-#endif
+#endif //MODBUS_MAPPINGS_HPP

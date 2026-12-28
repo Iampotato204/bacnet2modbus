@@ -5,22 +5,27 @@
 #include <stdio.h>
 #include <vector>
 
-#include <sys/types.h> //open
+#include <sys/socket.h>
 #include <sys/stat.h>
+#include <sys/types.h> //open
 #include <fcntl.h>
 
-#include <sys/socket.h>
-#include <netinet/ip.h> //provides sockaddr_in types
 #include <arpa/inet.h> //inet_aton
+#include <netinet/ip.h> //provides sockaddr_in types
 #include <unistd.h> // fd close
 
-#include "modbus_mapping.hpp"
 #include "bacnet/bacdef.h"
 #include "bacnet/bacstr.h"
-#include "bacnet/version.h"
 #include "bacnet/basic/binding/address.h"
 #include "bacnet/basic/object/device.h"
 #include "bacnet/basic/sys/filename.h"
+#include "bacnet/version.h"
+
+#include "bacnet/basic/object/ai.h"
+
+#include "bacnet_object_handlers/bacnet_device.hpp"
+#include "bacnet_handlers.hpp"
+#include "modbus_mapping.hpp"
 
 #define MODBUS_PORT uint16_t(502)
 #define DEFAULT_IP "192.168.0.101"
@@ -30,6 +35,7 @@
 // #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wunused-parameter"
 #pragma GCC diagnostic ignored "-Wunused-variable"
+#pragma GCC diagnostic ignored "-Wunused-value"
 
 
 #include <stddef.h>
@@ -85,30 +91,16 @@ static struct mstimer BACnet_Address_Timer;
 static struct mstimer BACnet_Object_Timer;
 /** Buffer used for receiving */
 static uint8_t Rx_Buf[MAX_MPDU] = { 0 };
+using bacnet_handlers::register_handler;
 
-// void forceBigEndian16(unsigned char* first_target_byte, unsigned short int val){
-	// first_target_byte[0]=val>>8;
-	// first_target_byte[0]=char(val/0x100);
-	// first_target_byte[1]=char(val%0x100);
-	// *first_target_byte=0x00;
-	// first_target_byte[1]=0x00;
-// }
-// uint16_t byteswap16(uint16_t val){ // rotl/rotr 8
-	// //if val was int, its cheaper to do "val%0x100*0x100+val/0x100", as compiler would not have to perform safe casts or smth
-	// // better leave like this, otherwise compiler does not optimize to rotl (rol di, 8)
-	// if (Config::requireSwap){
-		// uint16_t res;
-		// ((uint8_t*)(&res))[0] = uint8_t(val/0x100);
-		// ((uint8_t*)(&res))[1] = uint8_t(val%0x100);
-		// return res;
-	// }
-	// else{
-		// return val;
-	// }
-// }
+//const char* deviceNameText = new char[MAX_DEV_DESC_LEN];
+//const char* deviceDescText = new char[MAX_DEV_NAME_LEN];
+const char* deviceNameText = "MODBUS_TCP_DEV0";
+const char* deviceDescText = "BACnet server that acts as a relay to MODBUS TCP device";
+BACNET_CHARACTER_STRING name_string;
 
-
-
+//"%s %d", "MODBUS TCP DEV", 0);
+//"BACnet server that acts as a relay to MODBUS TCP device");
 
 
 // std::vector<std::pair<int /*tcp_server_fd*/,int /*tcp_client_fd*/>> modbus_clients;
@@ -117,20 +109,11 @@ int discover_clients(int starting_4th_octet_val, int max_detect, std::vector<std
 	return 0;
 }
 
-void hexlog(void* buf, int len){
-	for (int i=0; i<len; i++){
-		std::fprintf(stderr,"%02X ",((uint8_t*)buf)[i]);
-		if ((i+1)%8==0)
-			std::fprintf(stderr,"_ ");
-		if ((i+1)%16==0)
-			std::fprintf(stderr,"\n");
-	}
-	std::fprintf(stderr,"\n");
-}
+
 
 void test_request(){
 	struct TcpAdu request;
-	pdu_maps::data_access::ReadDiscreteInputsReq* request_data;
+    modbus_pdu_maps::ReadDiscreteInputsReq* request_data;
 	
 	((uint8_t*)(&request))[0]=uint8_t(0xF0);
 	((uint8_t*)(&request))[1]=uint8_t(0xF1);
@@ -142,14 +125,14 @@ void test_request(){
 	((uint8_t*)(&request))[7]=uint8_t(0xF7);
 	((uint8_t*)(&request))[8]=uint8_t(0xF8);
 	((uint8_t*)(&request))[9]=uint8_t(0xF9);
-	hexlog(&request,14);
-	request_data = (pdu_maps::data_access::ReadDiscreteInputsReq*)((&request)->modbus_data);
-	setMbapIdentifiers(&request, Config::byteswap16(0x0002), 0x69);
+    bacnet_handlers::hexlog(&request,14);
+    request_data = (modbus_pdu_maps::ReadDiscreteInputsReq*)((&request)->modbus_data);
+    setMbapIdentifiers(&request, Config::byteswap16(0x0002), 0x69);
 	request.function_code=0x02;
-	request_data->starting_addr = Config::byteswap16(0x0013);
-	request_data->quantity = Config::byteswap16(0x0013);
-	request.length = Config::byteswap16(sizeof(request.unit_identifier)+sizeof(pdu_maps::data_access::ReadDiscreteInputsReq));
-	hexlog(&request,14);
+    request_data->starting_addr = Config::byteswap16(0x0013);
+    request_data->quantity = Config::byteswap16(0x0013);
+    request.length = Config::byteswap16(sizeof(request.unit_identifier)+sizeof(modbus_pdu_maps::ReadDiscreteInputsReq));
+    bacnet_handlers::hexlog(&request,14);
 }
 
 // int parse_config(){
@@ -158,7 +141,7 @@ void test_request(){
 	// return 0;
 // }
 
-// using pdu_maps::data_access;
+// using modbus_pdu_maps;
 // int communicate_with_single
 static void param_help(const char *filename)
 {
@@ -184,13 +167,7 @@ static void param_help(const char *filename)
            "  %-13s 56789012345678901234567890123456789012345678901234567890123456\n";
 	printf("  %-13s       Start server with Device Object Instance set to what was\n", filename);
 	printf("  %-13s         written in config(%d by default)\n", " ", 260001);
-    printf("  %-13s 1234  Start server with Device Object Instance 1234\n", filename);
-           // "The Device object-name is the text name for the device.\n"
-           // "\nExample:\n");
-    // printf(
-        // "To simulate Device 123 named Fred, use following command:\n"
-        // "%s 123 Fred\n",
-        // filename);
+//    printf("  %-13s 1234  Start server with Device Object Instance 1234\n", filename);
 }
 static void param_version(const char *filename){
 	printf("libbacnet-stack version %s, Copyright (C) 2014 by Steve Karg and others\n", BACNET_VERSION_TEXT);
@@ -206,50 +183,48 @@ static int parse_params(int argc, char** argv){
             param_help(filename);
 			return 1;
         }
-        if (strcmp(argv[argi], "--version") == 0) {
+        else if (strcmp(argv[argi], "--version") == 0) {
         	param_version(filename);
 			return 1;
         }
-        if (strcmp(argv[argi], "--colorless") == 0) {
-        	ANSI::clean();
-			// return 0;
+        else if (strcmp(argv[argi], "--colorless") == 0) {
+            ANSI::clean();
+            // return 0;
         }
+        else if (strcmp(argv[argi], "--keys") == 0) {
+            Config::print_key_hashes();
+            return 1;
+        }
+    }
+    long parsed_device_id = strtol(argv[argc-1], NULL, 10);
+    if(parsed_device_id>0){
+        Device_Set_Object_Instance_Number(parsed_device_id);
     }
 	return 0;
 }
 
-static void Init_Service_Handlers(void)
+static void init_objects(){
+//    Initialize root device object and handlers for supported children object types
+    bool use_custom_device_list = true;
+//    use_custom_device_list = false; // comment/uncomment switch
+    if(use_custom_device_list){
+        Device_Init(CustomObjects::objectList);}
+    else
+        Device_Init(NULL);
+
+//    Create dynamic objects
+    CustomObjects::declare_default_objects();
+}
+
+static void init_service_handlers(void)
 {
     BACNET_CREATE_OBJECT_DATA object_data = { 0 };
     unsigned int i = 0;
 
-    /* Initialize the device object and its children */
-    Device_Init(NULL);
     /* create some dynamically created objects as examples */
-    object_data.object_instance = BACNET_MAX_INSTANCE;
-    for (i = 0; i < BACNET_OBJECT_TYPE_RESERVED_MIN; i++) {
-        object_data.object_type = (BACNET_OBJECT_TYPE)i;
-        object_data.error_class = ERROR_CLASS_OBJECT;
-        object_data.error_code = ERROR_CODE_SUCCESS;
-        if (Device_Create_Object(&object_data)) {
-        	if(object_data.error_code==ERROR_CODE_SUCCESS){
-	            printf(
-	                "CreateObject: %d(%s-%u) %s%s%s\n",
-	                i,
-	                bactext_object_type_name(i),
-	                (unsigned)object_data.object_instance,
-	                ANSI::G,bactext_error_code_name(object_data.error_code),ANSI::U);
-            }
-        	else{
-	            printf(
-	                "CreateObject: %d(%s-%u) %s%s%s\n",
-	                i,
-	                bactext_object_type_name(i),
-	                (unsigned)object_data.object_instance,
-	                ANSI::R,bactext_error_code_name(object_data.error_code),ANSI::U);
-            }
-        }
-    }
+//    object_data.object_instance = BACNET_MAX_INSTANCE;
+    init_objects();
+
     /* set up our confirmed service unrecognized service handler - required! */
     apdu_set_unrecognized_service_handler_handler(handler_unrecognized_service);
     /* we need to handle who-is to support dynamic device binding */
@@ -258,52 +233,45 @@ static void Init_Service_Handlers(void)
     apdu_set_unconfirmed_handler(SERVICE_UNCONFIRMED_WHO_HAS, handler_who_has);
     /* Set the handlers for any confirmed services that we support. */
     /* We must implement read property - it's required! */
-    apdu_set_confirmed_handler(
-        SERVICE_CONFIRMED_READ_PROPERTY, handler_read_property);
-    apdu_set_confirmed_handler(
-        SERVICE_CONFIRMED_READ_PROP_MULTIPLE, handler_read_property_multiple);
-    apdu_set_confirmed_handler(
-        SERVICE_CONFIRMED_WRITE_PROPERTY, handler_write_property);
-    apdu_set_confirmed_handler(
-        SERVICE_CONFIRMED_WRITE_PROP_MULTIPLE, handler_write_property_multiple);
-    apdu_set_confirmed_handler(
-        SERVICE_CONFIRMED_READ_RANGE, handler_read_range);
-    apdu_set_confirmed_handler(
-        SERVICE_CONFIRMED_REINITIALIZE_DEVICE, handler_reinitialize_device);
+    register_handler(SERVICE_CONFIRMED_READ_PROPERTY, bacnet_handlers::read_property);
+    register_handler(SERVICE_CONFIRMED_READ_PROP_MULTIPLE, bacnet_handlers::read_property_multiple);
+//    register_handler(SERVICE_CONFIRMED_READ_PROP_MULTIPLE, handler_read_property_multiple);
+
+    register_handler(SERVICE_CONFIRMED_WRITE_PROPERTY, handler_write_property);
+    register_handler(SERVICE_CONFIRMED_WRITE_PROP_MULTIPLE, handler_write_property_multiple);
+    register_handler(SERVICE_CONFIRMED_READ_RANGE, handler_read_range);
+    register_handler(SERVICE_CONFIRMED_REINITIALIZE_DEVICE, handler_reinitialize_device);
     apdu_set_unconfirmed_handler(
         SERVICE_UNCONFIRMED_UTC_TIME_SYNCHRONIZATION, handler_timesync_utc);
     apdu_set_unconfirmed_handler(
         SERVICE_UNCONFIRMED_TIME_SYNCHRONIZATION, handler_timesync);
     apdu_set_unconfirmed_handler(
         SERVICE_UNCONFIRMED_YOU_ARE, handler_you_are_json_print);
-    apdu_set_confirmed_handler(
-        SERVICE_CONFIRMED_SUBSCRIBE_COV, handler_cov_subscribe);
+    register_handler(SERVICE_CONFIRMED_SUBSCRIBE_COV, handler_cov_subscribe);
     apdu_set_unconfirmed_handler(
         SERVICE_UNCONFIRMED_COV_NOTIFICATION, handler_ucov_notification);
     /* handle communication so we can shutup when asked */
-    apdu_set_confirmed_handler(
-        SERVICE_CONFIRMED_DEVICE_COMMUNICATION_CONTROL,
+    register_handler(SERVICE_CONFIRMED_DEVICE_COMMUNICATION_CONTROL,
         handler_device_communication_control);
     /* handle the data coming back from private requests */
     apdu_set_unconfirmed_handler(
-        SERVICE_UNCONFIRMED_PRIVATE_TRANSFER,
-        handler_unconfirmed_private_transfer);
+        SERVICE_UNCONFIRMED_PRIVATE_TRANSFER, handler_unconfirmed_private_transfer);
     handler_unconfirmed_private_transfer_callback_set(
         handler_private_transfer_print);
-    apdu_set_confirmed_handler(
-        SERVICE_CONFIRMED_PRIVATE_TRANSFER, handler_confirmed_private_transfer);
+
+    register_handler(SERVICE_CONFIRMED_PRIVATE_TRANSFER, handler_confirmed_private_transfer);
     handler_confirmed_private_transfer_callback_set(
         handler_private_transfer_print);
+
     /* WriteGroup for Channels */
     apdu_set_unconfirmed_handler(
         SERVICE_UNCONFIRMED_WRITE_GROUP, handler_write_group);
     /* add WriteGroup iterator to the Channel objects */
     Write_Group_Notification.callback = Channel_Write_Group;
     handler_write_group_notification_add(&Write_Group_Notification);
-    apdu_set_confirmed_handler(
-        SERVICE_CONFIRMED_CREATE_OBJECT, handler_create_object);
-    apdu_set_confirmed_handler(
-        SERVICE_CONFIRMED_DELETE_OBJECT, handler_delete_object);
+    register_handler(SERVICE_CONFIRMED_CREATE_OBJECT, handler_create_object);
+    register_handler(SERVICE_CONFIRMED_DELETE_OBJECT, handler_delete_object);
+
     /* configure the cyclic timers */
     mstimer_set(&BACnet_Task_Timer, 1000UL);
     mstimer_set(&BACnet_TSM_Timer, 50UL);
@@ -312,6 +280,7 @@ static void Init_Service_Handlers(void)
 }
 
 int main (int argc, char** argv){
+//    printf("default interface would be::%s\n", ifname_default());
 
 	BACNET_ADDRESS src = { 0 }; /* address where message came from */
     uint16_t pdu_len = 0;
@@ -322,25 +291,32 @@ int main (int argc, char** argv){
     uint32_t device_id = 0xFFFFFFFF;
 	if(parse_params(argc, argv)!=0){
 		return 0;
-	}
-    
-    if (argc > 1) {
-        Device_Set_Object_Instance_Number(strtol(argv[1], NULL, 0));
     }
 
+    if(true){
+        setenv("BACNET_IFACE", "enp3s0", 0);
+//        printf("net used:%s\n", getenv("BACNET_IP_NET"));
+        printf("interface used:%s\n", getenv("BACNET_IFACE"));
+    }
+
+    /* load any static address bindings to show up in our device bindings list */
+    address_init();
     printf(
         "BACnet Device ID: %u\n"
         "Max APDU: %d\n",
         Device_Object_Instance_Number(), MAX_APDU);
-    /* load any static address bindings to show up in our device bindings list */
-    address_init();
-    Init_Service_Handlers();
+
+    init_service_handlers();
     /* initialize timesync callback function. */
     handler_timesync_set_callback_set(&datetime_timesync);
 
-    if (argc > 2) {
-        Device_Object_Name_ANSI_Init(argv[2]);
-    }
+
+    //    std::snprintf(deviceNameText, MAX_DEV_NAME_LEN, "%s %d", "MODBUS TCP DEV", 0);
+    //    std::snprintf(deviceDescText, MAX_DEV_DESC_LEN, "BACnet server that acts as a relay to MODBUS TCP device");
+        characterstring_init_ansi(&name_string, deviceNameText);
+    //    Device_Set_Object_Name(name_string);
+        Device_Object_Name_ANSI_Init(deviceNameText);
+//        Device_Object_Name_ANSI_Init(argv[2]);
 
     if (Device_Object_Name(Device_Object_Instance_Number(), &DeviceName)) {
         printf("BACnet Device Name: %s\n", DeviceName.value);
@@ -361,7 +337,7 @@ int main (int argc, char** argv){
 	    }
 	#endif
 
-	Config::conf_read();
+    Config::conf_read();
 
     /* loop forever */
     for (;;) {
@@ -414,7 +390,7 @@ int main (int argc, char** argv){
 
 
 	    
-	// std::cout << Config::bacnet_controller_addr<<std::endl;
+    // std::cout << config::bacnet_controller_addr<<std::endl;
 	// std::fprintf(stderr,"%02X \n",FunctionCodes::read_coils);
 	// once again - it's a tcp (>client<)
 	
@@ -471,22 +447,22 @@ int main (int argc, char** argv){
 	COMMENT_SINGLE_ADDR
 	// std::fprintf(stderr,"%.*s",received_msg_size,tcp_msg_buf.modbus_data);
 	// tcp_msg_buf.modbus_pdu[0]=0;
-	pdu_maps::data_access::ReadDiscreteInputsReq* request_data = (pdu_maps::data_access::ReadDiscreteInputsReq*)((&request)->modbus_data);
-	// pdu_maps::data_access::ReadDiscreteInputsReq* request_data = (pdu_maps::data_access::ReadDiscreteInputsReq*)(((uint8_t*)(&request))[8]);
-	setMbapIdentifiers(&request, Config::byteswap16(0x0001), 0x69);
+    modbus_pdu_maps::ReadDiscreteInputsReq* request_data = (modbus_pdu_maps::ReadDiscreteInputsReq*)((&request)->modbus_data);
+    // modbus_pdu_maps::ReadDiscreteInputsReq* request_data = (modbus_pdu_maps::ReadDiscreteInputsReq*)(((uint8_t*)(&request))[8]);
+    setMbapIdentifiers(&request, Config::byteswap16(0x0001), 0x69);
 	request.function_code=0x02;
-	request_data->starting_addr = Config::byteswap16(0x0013);
-	request_data->quantity = Config::byteswap16(0x0013);
-	request.length = Config::byteswap16(sizeof(request.unit_identifier)+sizeof(pdu_maps::data_access::ReadDiscreteInputsReq));
+    request_data->starting_addr = Config::byteswap16(0x0013);
+    request_data->quantity = Config::byteswap16(0x0013);
+    request.length = Config::byteswap16(sizeof(request.unit_identifier)+sizeof(modbus_pdu_maps::ReadDiscreteInputsReq));
 
 	std::fprintf(stderr,"request:\n");
-	hexlog(&request,MBAP_HEADERS_LEN+1+sizeof(pdu_maps::data_access::ReadDiscreteInputsReq));
-	sendcode = send(modbus_master_socket, (void*)&request, MBAP_HEADERS_LEN+sizeof(request.function_code)+sizeof(pdu_maps::data_access::ReadDiscreteInputsReq),0);
+    bacnet_handlers::hexlog(&request,MBAP_HEADERS_LEN+1+sizeof(modbus_pdu_maps::ReadDiscreteInputsReq));
+    sendcode = send(modbus_master_socket, (void*)&request, MBAP_HEADERS_LEN+sizeof(request.function_code)+sizeof(modbus_pdu_maps::ReadDiscreteInputsReq),0);
 	std::printf("send(2) code: %zd\n", sendcode);
 	received_msg_size = recv(modbus_master_socket, (void*)&response, TCP_ADU_LEN, 0);
 	// std::fprintf(stderr,"New message received: size %zd, func %d, %.*s",received_msg_size,(int)received_msg_size,tcp_msg_buf.modbus_pdu);
 	std::fprintf(stderr,"New message received: size %zd, %.*s\n",received_msg_size,(int)received_msg_size,(char*)&response);
-	hexlog(&response,received_msg_size);
+    bacnet_handlers::hexlog(&response,received_msg_size);
 	if (response.function_code & uint8_t(0x80)){
 		//error detected
 	}
