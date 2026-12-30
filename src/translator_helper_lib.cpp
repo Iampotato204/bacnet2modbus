@@ -45,6 +45,7 @@ uint16_t Config::byteswap16(uint16_t val){ // rotl/rotr 8
 }
 
 char Config::PROGRAM_CONFIG_FILE[] = "program_connection_config.csv";
+bool Config::enableApduDump=true;
 bool Config::requireSwap = (uint8_t)((uint16_t(0x0001)/0x100));
 std::string Config::bacnetControllerAddr = std::string("192.168.0.100");
 uint16_t Config::bacnetControllerPort=47808;

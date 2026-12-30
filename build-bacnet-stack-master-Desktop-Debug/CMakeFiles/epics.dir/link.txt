@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/epics.dir/apps/epics/main.c.o -o epics  libbacnet-stack.a -lm 

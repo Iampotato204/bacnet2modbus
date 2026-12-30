@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/whohas.dir/apps/whohas/main.c.o -o whohas  libbacnet-stack.a -lm 

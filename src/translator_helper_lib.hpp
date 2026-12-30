@@ -20,8 +20,8 @@
 
 //#define PROGRAM_CONFIG_FILE "program_connection_config.csv"
 
-#pragma GCC diagnostic ignored "-Wunused-parameter"
-#pragma GCC diagnostic ignored "-Wunused-variable"
+//#pragma GCC diagnostic ignored "-Wunused-parameter"
+//#pragma GCC diagnostic ignored "-Wunused-variable"
 
 class ANSI{
 public:
@@ -55,8 +55,10 @@ public:
 #define ANSI_LM(str) ANSI::LM, str, ANSI::U
 #define ANSI_LC(str) ANSI::LC, str, ANSI::U
 
+// if namespaces are used, it could not be imported in executable and its library
 class Config{
 public:
+    static bool enableApduDump;
     static char PROGRAM_CONFIG_FILE[];
     // if it gets stored as 0x0100, byteswap is needed, modbus is hilo
     static bool requireSwap;
@@ -67,13 +69,14 @@ public:
     static int conf_read();
     static int conf_write_default();
 
+//    is used to set enum configKeys{}
     static void print_key_hashes();
 
 //    std::unordered_map<char[],int, KomiHasher>a;
 };
 
-// if namespaces are used, it could not be imported in executable and its library
-enum keys{
+// use output of Config::print_key_hashes() to set
+enum configKeys{
     KEY_BACNET_CONTROLLER_ADDR = 13866182497599412693ul, // BACNET_CONTROLLER_ADDR
     KEY_BACNET_CONTROLLER_PORT = 1945967017097988037ul, // BACNET_CONTROLLER_PORT
 };

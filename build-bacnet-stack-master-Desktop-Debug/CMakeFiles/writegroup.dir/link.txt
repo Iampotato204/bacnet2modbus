@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/writegroup.dir/apps/writegroup/main.c.o -o writegroup  libbacnet-stack.a -lm 

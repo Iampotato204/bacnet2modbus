@@ -64,6 +64,7 @@ class CustomObjects{
 public:
 //    static std::vector<BACnet_Create_Object_Data> object_list;
     static object_functions objectList[];
+    static int declare_objects(BACnet_Create_Object_Data *objArray,int len);
     static int declare_default_objects();
     static void device_init();
 

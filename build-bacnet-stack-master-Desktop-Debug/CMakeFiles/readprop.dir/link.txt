@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/readprop.dir/apps/readprop/main.c.o -o readprop  libbacnet-stack.a -lm 

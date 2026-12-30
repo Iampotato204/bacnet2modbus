@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/router-ipv6.dir/apps/router-ipv6/main.c.o -o router-ipv6  libbacnet-stack.a -lm 

@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/bacmini.dir/apps/server-mini/main.c.o -o bacmini  libbacnet-stack.a -lm 

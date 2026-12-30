@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/writeprop.dir/apps/writeprop/main.c.o -o writeprop  libbacnet-stack.a -lm 

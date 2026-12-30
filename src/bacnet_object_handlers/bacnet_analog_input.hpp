@@ -12,7 +12,7 @@
 
 class CustomObjects::AnalogInput{
 public:
-    int read_property(BACnet_Read_Property_Data *rpdata);
+    static int read_property(BACnet_Read_Property_Data *rpdata);
 
 };
 

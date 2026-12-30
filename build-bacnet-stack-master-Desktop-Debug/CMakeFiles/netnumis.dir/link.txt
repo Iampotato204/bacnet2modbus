@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/netnumis.dir/apps/netnumis/main.c.o -o netnumis  libbacnet-stack.a -lm 

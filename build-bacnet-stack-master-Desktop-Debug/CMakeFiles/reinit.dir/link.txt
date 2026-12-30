@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/reinit.dir/apps/reinit/main.c.o -o reinit  libbacnet-stack.a -lm 

@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/event.dir/apps/event/main.c.o -o event  libbacnet-stack.a -lm 

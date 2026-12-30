@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/create-object.dir/apps/create-object/main.c.o -o create-object  libbacnet-stack.a -lm 

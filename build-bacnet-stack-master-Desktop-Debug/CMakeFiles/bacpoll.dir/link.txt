@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/bacpoll.dir/apps/server-client/main.c.o CMakeFiles/bacpoll.dir/src/bacnet/basic/client/bac-task.c.o CMakeFiles/bacpoll.dir/src/bacnet/basic/client/bac-data.c.o CMakeFiles/bacpoll.dir/src/bacnet/basic/client/bac-rw.c.o -o bacpoll  libbacnet-stack.a -lm 

@@ -1,0 +1,502 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Debug-b4778aee27d924857dfc.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.5"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22,
+						23,
+						24,
+						25,
+						26,
+						27,
+						28,
+						29,
+						30,
+						31,
+						32,
+						33,
+						34,
+						35,
+						36,
+						37,
+						38,
+						39,
+						40,
+						41,
+						42,
+						43,
+						44,
+						45,
+						46,
+						47,
+						48,
+						49
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "bacnet-stack",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22,
+						23,
+						24,
+						25,
+						26,
+						27,
+						28,
+						29,
+						30,
+						31,
+						32,
+						33,
+						34,
+						35,
+						36,
+						37,
+						38,
+						39,
+						40,
+						41,
+						42,
+						43,
+						44,
+						45,
+						46,
+						47,
+						48,
+						49
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "abort::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-abort-Debug-5a9dcbc08dfab8f1ac77.json",
+					"name" : "abort",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ack-alarm::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ack-alarm-Debug-200c1e9d055f183c2a87.json",
+					"name" : "ack-alarm",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "add-list-element::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-add-list-element-Debug-b794d596c0f3b571a7bb.json",
+					"name" : "add-list-element",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "apdu::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-apdu-Debug-29173a596c1a8ecce5b9.json",
+					"name" : "apdu",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "bacbasic::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-bacbasic-Debug-2c7eb4f5d0d0949f8c58.json",
+					"name" : "bacbasic",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "bacdiscover::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-bacdiscover-Debug-72480017660060943d5f.json",
+					"name" : "bacdiscover",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "bacmini::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-bacmini-Debug-f829599f72d46edc2e37.json",
+					"name" : "bacmini",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "bacnet-stack::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-bacnet-stack-Debug-7b049dd686fe336883f6.json",
+					"name" : "bacnet-stack",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "bacpoll::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-bacpoll-Debug-4b6661d62ed897368985.json",
+					"name" : "bacpoll",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "create-object::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-create-object-Debug-a91ada6eefd670cd0094.json",
+					"name" : "create-object",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "dcc::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-dcc-Debug-6f722bbe475c305e5c21.json",
+					"name" : "dcc",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "delete-object::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-delete-object-Debug-7491026dab9c03bd2c04.json",
+					"name" : "delete-object",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "dmbrcap::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-dmbrcap-Debug-15ecbcfe3b43440e4ec8.json",
+					"name" : "dmbrcap",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "epics::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-epics-Debug-019d74963cef40b64c52.json",
+					"name" : "epics",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "error::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-error-Debug-73acfcf0d8451050764f.json",
+					"name" : "error",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "event::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-event-Debug-eb8ec11da3b8e77518d4.json",
+					"name" : "event",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "gateway::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-gateway-Debug-ea30be552969af81f479.json",
+					"name" : "gateway",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "gateway2::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-gateway2-Debug-aaf7806ea4d5ec6bc1f9.json",
+					"name" : "gateway2",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "getevent::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-getevent-Debug-05c8e1bdaec8632c03a3.json",
+					"name" : "getevent",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "iam::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-iam-Debug-2bb77503c8fd88affbc2.json",
+					"name" : "iam",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "iamrouter::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-iamrouter-Debug-a7233b0046586fd4b1be.json",
+					"name" : "iamrouter",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "initrouter::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-initrouter-Debug-8304ac5c2ccbb5c61336.json",
+					"name" : "initrouter",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "modbusgw::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-modbusgw-Debug-f5d7308d0cd42803e623.json",
+					"name" : "modbusgw",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "netnumis::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-netnumis-Debug-98eaf9f897c88cceafbe.json",
+					"name" : "netnumis",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ptransfer::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ptransfer-Debug-f728fd582ca34525bb14.json",
+					"name" : "ptransfer",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "readbdt::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-readbdt-Debug-11affb84fd7d0db49f59.json",
+					"name" : "readbdt",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "readfdt::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-readfdt-Debug-9edca99edfde3f988906.json",
+					"name" : "readfdt",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "readfile::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-readfile-Debug-cc1e678913fe9639ea61.json",
+					"name" : "readfile",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "readprop::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-readprop-Debug-023f923f4307091526e0.json",
+					"name" : "readprop",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "readpropm::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-readpropm-Debug-4911641b8babfb1a19c7.json",
+					"name" : "readpropm",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "readrange::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-readrange-Debug-d6fe5f98a2190e7106a7.json",
+					"name" : "readrange",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "reinit::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-reinit-Debug-42f9792b799f08ec0389.json",
+					"name" : "reinit",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "remove-list-element::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-remove-list-element-Debug-2c15f178c5056c0790a3.json",
+					"name" : "remove-list-element",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "router-ipv6::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-router-ipv6-Debug-b4c6530c82ae9e836fcd.json",
+					"name" : "router-ipv6",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "scov::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-scov-Debug-2525b692f0deafdee246.json",
+					"name" : "scov",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "server::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-server-Debug-6780b99c4e4667d11881.json",
+					"name" : "server",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "timesync::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-timesync-Debug-2d139cfb7d0cd4a4dbce.json",
+					"name" : "timesync",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ucov::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ucov-Debug-d9776fe02ec957b1b0a7.json",
+					"name" : "ucov",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uevent::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uevent-Debug-9056cece79368f41b44f.json",
+					"name" : "uevent",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uptransfer::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uptransfer-Debug-34d13d4639883f489110.json",
+					"name" : "uptransfer",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "whatisnetnum::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-whatisnetnum-Debug-bc9327fdfd788534a3f5.json",
+					"name" : "whatisnetnum",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "whoami::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-whoami-Debug-52f710c22ffdd8c0b6e0.json",
+					"name" : "whoami",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "whohas::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-whohas-Debug-7c0d72f30d46b3ecda5c.json",
+					"name" : "whohas",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "whois::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-whois-Debug-33527af3e63e26442d85.json",
+					"name" : "whois",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "whoisrouter::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-whoisrouter-Debug-54d9d399577c05036d4c.json",
+					"name" : "whoisrouter",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "writefile::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-writefile-Debug-fa130edcc7568be2a93a.json",
+					"name" : "writefile",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "writegroup::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-writegroup-Debug-49cfcc5914d18a30c928.json",
+					"name" : "writegroup",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "writeprop::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-writeprop-Debug-0b98fc58bf8886bd2044.json",
+					"name" : "writeprop",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "writepropm::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-writepropm-Debug-64e8f06b9a01c40c932c.json",
+					"name" : "writepropm",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "youare::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-youare-Debug-58b52c8ff14c0e78ae06.json",
+					"name" : "youare",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/user/modbus/translator/build-bacnet-stack-master-Desktop-Debug",
+		"source" : "/home/user/modbus/translator/bacnet-stack-master"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

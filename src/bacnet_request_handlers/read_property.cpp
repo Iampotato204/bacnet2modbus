@@ -152,7 +152,8 @@ void bacnet_handlers::read_property(
         requester_addr, &npdu_data, &pdu_buffer[0], pdu_len);
     //have to be careful, this is not always the case
     int bvlc_len=4;
-    hexlog(pdu_buffer, bytes_sent);
+    if(Config::enableApduDump)
+        hexlog(pdu_buffer, pdu_len);
 
     if (bytes_sent <= 0) {
         debug_print("RP: Failed to send PDU\n");

@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/initrouter.dir/apps/initrouter/main.c.o -o initrouter  libbacnet-stack.a -lm 

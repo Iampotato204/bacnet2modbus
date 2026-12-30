@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/ack-alarm.dir/apps/ack-alarm/main.c.o -o ack-alarm  libbacnet-stack.a -lm 

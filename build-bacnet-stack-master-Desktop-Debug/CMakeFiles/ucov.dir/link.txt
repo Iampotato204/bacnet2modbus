@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/ucov.dir/apps/ucov/main.c.o -o ucov  libbacnet-stack.a -lm 

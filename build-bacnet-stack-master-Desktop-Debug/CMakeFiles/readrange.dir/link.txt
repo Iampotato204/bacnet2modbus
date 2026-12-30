@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/readrange.dir/apps/readrange/main.c.o -o readrange  libbacnet-stack.a -lm 

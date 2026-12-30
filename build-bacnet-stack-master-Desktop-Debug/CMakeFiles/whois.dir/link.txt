@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/whois.dir/apps/whois/main.c.o -o whois  libbacnet-stack.a -lm 

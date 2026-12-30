@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/gateway2.dir/apps/gateway2/main.c.o -o gateway2  libbacnet-stack.a -lm 

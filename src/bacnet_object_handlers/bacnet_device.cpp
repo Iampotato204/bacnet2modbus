@@ -1,4 +1,5 @@
 #include "bacnet_device.hpp"
+#include "bacnet_analog_input.hpp"
 
 #include "bacnet/basic/object/device.h"
 #include "bacnet/bactext.h"
@@ -57,7 +58,7 @@ object_functions CustomObjects::objectList[] = {
     Analog_Input_Index_To_Instance,
     Analog_Input_Valid_Instance,
     Analog_Input_Object_Name,
-    Analog_Input_Read_Property,
+    CustomObjects::AnalogInput::read_property,
     Analog_Input_Write_Property,
     Analog_Input_Property_Lists,
     NULL /* ReadRangeInfo */,
@@ -101,6 +102,20 @@ object_functions CustomObjects::objectList[] = {
 };
 
 int CustomObjects::declare_default_objects(){
+    BACnet_Create_Object_Data defaultData[]={
+    //        {.object_instance=root, .object_type=OBJECT_ANALOG_INPUT, .error_class=ERROR_CLASS_OBJECT, .error_code = ERROR_CODE_SUCCESS}
+        {.object_type=OBJECT_ANALOG_INPUT},
+        {.object_type=OBJECT_ANALOG_INPUT},
+        {.object_type=OBJECT_ANALOG_INPUT},
+        {.object_type=OBJECT_ANALOG_OUTPUT},
+        {.object_type=OBJECT_ANALOG_VALUE}
+    //        {.object_type=BACNET_OBJECT_TYPE(MAX_BACNET_OBJECT_TYPE+1)}
+    //        BACNET_OBJECT_TYPE
+    };
+    return CustomObjects::declare_objects(defaultData, (sizeof defaultData)/(sizeof defaultData[0]));
+}
+
+int CustomObjects::declare_objects(BACnet_Create_Object_Data *objArray, int len){
     int object_count=0;
 //    object_list.clear();
 //    object_list.push_back(BACnet_Create_Object_Data());
@@ -120,23 +135,17 @@ int CustomObjects::declare_default_objects(){
     for (int type = 0; type < BACNET_OBJECT_TYPE_RESERVED_MIN; type++) {
         instance_counter[type]=0;
     }
-    BACnet_Create_Object_Data default_data[]={
-//        {.object_instance=root, .object_type=OBJECT_ANALOG_INPUT, .error_class=ERROR_CLASS_OBJECT, .error_code = ERROR_CODE_SUCCESS}
-        {.object_type=OBJECT_ANALOG_INPUT},
-        {.object_type=OBJECT_ANALOG_INPUT},
-        {.object_type=OBJECT_ANALOG_INPUT},
-        {.object_type=OBJECT_ANALOG_OUTPUT},
-        {.object_type=OBJECT_ANALOG_VALUE}
-//        {.object_type=BACNET_OBJECT_TYPE(MAX_BACNET_OBJECT_TYPE+1)}
-//        BACNET_OBJECT_TYPE
-    };
+    if(objArray==NULL){
+        return 0;
+    }
+
     BACnet_Create_Object_Data tmp_object={0};
-    for (int i = 0; i < (sizeof default_data)/(sizeof default_data[0]); i++) {
+    for (int i = 0; i < len; i++) {
 //        tmp_object = default_data[i];
 //        printf("%d\n",i);
 //        tmp_object.object_instance = default_data[i].object_instance;
-        tmp_object.object_instance = instance_counter[default_data[i].object_type];
-        tmp_object.object_type = default_data[i].object_type;
+        tmp_object.object_instance = instance_counter[objArray[i].object_type];
+        tmp_object.object_type = objArray[i].object_type;
         tmp_object.error_class = ERROR_CLASS_OBJECT;
         tmp_object.error_code = ERROR_CODE_SUCCESS;
         if (Device_Create_Object(&tmp_object)) {
@@ -158,7 +167,7 @@ int CustomObjects::declare_default_objects(){
                     ANSI_R(bactext_error_code_name(tmp_object.error_code)));
             }
         }
-        instance_counter[default_data[i].object_type]++;
+        instance_counter[objArray[i].object_type]++;
     }
     return object_count;
 }

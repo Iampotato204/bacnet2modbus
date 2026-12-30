@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/dmbrcap.dir/apps/dmbrcap/main.c.o -o dmbrcap  libbacnet-stack.a -lm 

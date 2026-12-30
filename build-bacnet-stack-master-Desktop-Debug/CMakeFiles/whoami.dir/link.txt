@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/whoami.dir/apps/who-am-i/main.c.o -o whoami  libbacnet-stack.a -lm 

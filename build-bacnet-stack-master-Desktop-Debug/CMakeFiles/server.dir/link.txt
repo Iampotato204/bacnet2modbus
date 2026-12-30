@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/server.dir/apps/server/main.c.o -o server  libbacnet-stack.a -lm 

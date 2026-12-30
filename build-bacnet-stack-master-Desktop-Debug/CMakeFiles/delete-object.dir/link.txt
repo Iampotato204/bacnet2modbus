@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/delete-object.dir/apps/delete-object/main.c.o -o delete-object  libbacnet-stack.a -lm 

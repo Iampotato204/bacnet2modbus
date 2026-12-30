@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/error.dir/apps/error/main.c.o -o error  libbacnet-stack.a -lm 

@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/bacdiscover.dir/apps/server-discover/main.c.o CMakeFiles/bacdiscover.dir/src/bacnet/basic/client/bac-discover.c.o CMakeFiles/bacdiscover.dir/src/bacnet/basic/client/bac-rw.c.o -o bacdiscover  libbacnet-stack.a -lm 

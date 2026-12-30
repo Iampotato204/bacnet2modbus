@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/timesync.dir/apps/timesync/main.c.o -o timesync  libbacnet-stack.a -lm 

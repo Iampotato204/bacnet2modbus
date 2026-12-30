@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/readfdt.dir/apps/readfdt/main.c.o -o readfdt  libbacnet-stack.a -lm 

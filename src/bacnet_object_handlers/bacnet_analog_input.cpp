@@ -107,21 +107,20 @@ std::map<BACnetPropertyIdentifier, std::function<uint64_t()>> CustomObjects::Dev
 };
 */
 int CustomObjects::AnalogInput::read_property(BACnet_Read_Property_Data *rpdata){
+//    return Analog_Input_Read_Property(rpdata);
     int apdu_len = 0; /* return value */
     float realValue=4.20f;
 
 //    struct object_functions *pObject = NULL;
     struct analog_input_descr *pObject = NULL;
-    uint16_t apdu_max = 0;
+//    uint16_t apdu_max = 0;
 
     if ((rpdata == NULL) ||
             (rpdata->application_data == NULL) ||
             (rpdata->application_data_len == 0)) {
         return 0;
     }
-    if (!pObject) {
-        return BACNET_STATUS_ERROR;
-    }
+//    if (!pObject) {return BACNET_STATUS_ERROR;}
 //    apdu_max = rpdata->application_data_len;
 
     std::fprintf(stderr,"Analog Input read_property %d(%s)\n", rpdata->object_property, bactext_property_name(rpdata->object_property));

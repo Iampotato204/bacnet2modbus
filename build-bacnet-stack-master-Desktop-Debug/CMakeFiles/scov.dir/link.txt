@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/scov.dir/apps/scov/main.c.o -o scov  libbacnet-stack.a -lm 

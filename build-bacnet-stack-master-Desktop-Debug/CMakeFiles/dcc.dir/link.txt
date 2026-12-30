@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/dcc.dir/apps/dcc/main.c.o -o dcc  libbacnet-stack.a -lm 

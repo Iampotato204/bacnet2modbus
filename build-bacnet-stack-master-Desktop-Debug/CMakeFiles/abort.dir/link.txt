@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/abort.dir/apps/abort/main.c.o -o abort  libbacnet-stack.a -lm 

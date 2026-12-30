@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/apdu.dir/apps/apdu/main.c.o -o apdu  libbacnet-stack.a -lm 

@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/ptransfer.dir/apps/ptransfer/main.c.o -o ptransfer  libbacnet-stack.a -lm 

@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/youare.dir/apps/you-are/main.c.o -o youare  libbacnet-stack.a -lm 

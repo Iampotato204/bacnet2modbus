@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/iamrouter.dir/apps/iamrouter/main.c.o -o iamrouter  libbacnet-stack.a -lm 

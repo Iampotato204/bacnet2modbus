@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/modbusgw.dir/apps/modbus-gateway/main.c.o CMakeFiles/modbusgw.dir/apps/modbus-gateway/point_table.c.o CMakeFiles/modbusgw.dir/apps/modbus-gateway/modbus_rtu.c.o CMakeFiles/modbusgw.dir/src/bacnet/basic/sys/cJSON.c.o -o modbusgw  libbacnet-stack.a -lm 

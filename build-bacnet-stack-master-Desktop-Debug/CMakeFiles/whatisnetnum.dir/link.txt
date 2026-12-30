@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/whatisnetnum.dir/apps/whatisnetnum/main.c.o -o whatisnetnum  libbacnet-stack.a -lm 

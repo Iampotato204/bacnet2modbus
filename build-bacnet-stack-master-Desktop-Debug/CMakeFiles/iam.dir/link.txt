@@ -1,0 +1,1 @@
+/usr/lib/ccache/gcc -g CMakeFiles/iam.dir/apps/iam/main.c.o -o iam  libbacnet-stack.a -lm 
